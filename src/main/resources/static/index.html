@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MovieHub – Theatre Ticket Booking</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="6.5" r="1.7"/><circle cx="12" cy="17.5" r="1.7"/><circle cx="6.5" cy="12" r="1.7"/><circle cx="17.5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1"/></svg>
+      </span>
+      <span><span class="brand-name">MovieHub</span><span class="brand-tag">Book • Watch • Enjoy</span></span>
+    </div>
+    <nav class="side-nav">
+      <button class="side-link active" data-tab="dashboard" onclick="showTab('dashboard')">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dashboard</button>
+      <button class="side-link" data-tab="movies" onclick="showTab('movies')">
+        <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>Movies</button>
+      <button class="side-link" data-tab="showtimes" onclick="showTab('showtimes')">
+        <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Showtimes</button>
+      <button class="side-link" data-tab="book" onclick="showTab('book')">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M3 8V6h18v2a2 2 0 0 0 0 8v2H3v-2a2 2 0 0 0 0-8z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>Book tickets</button>
+      <button class="side-link" data-tab="bookings" onclick="showTab('bookings')">
+        <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 11h18"/></svg>Bookings</button>
+      <button class="side-link" data-tab="reports" onclick="showTab('reports')">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Reports</button>
+    </nav>
+  </aside>
+  <div class="scrim" onclick="document.body.classList.remove('side-open')"></div>
+
+  <!-- ============ CONTENT ============ -->
+  <div class="content">
+    <header class="top">
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <div class="top-right">
+        <button class="bell" onclick="showTab('bookings')" aria-label="Today's bookings">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg>
+          <span class="bell-badge d-none" id="bellBadge">0</span>
+        </button>
+        <div class="who"><span class="avatar">A</span><span>Admin</span></div>
+      </div>
+    </header>
+
+    <section class="banner">
+      <div class="banner-text">
+        <h1>Welcome Back,<br>Admin!</h1>
+        <p>Here's what's happening at your theatres today.</p>
+      </div>
+    </section>
+
+    <main class="main">
+
+      <!-- ====================== DASHBOARD ====================== -->
+      <section id="tab-dashboard" class="tab-pane-x">
+        <div class="stats">
+          <div class="stat"><span class="stat-ic c1"><svg class="ic" viewBox="0 0 24 24"><path d="M3 8V6h18v2a2 2 0 0 0 0 8v2H3v-2a2 2 0 0 0 0-8z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg></span>
+            <div class="stat-body"><div class="stat-n" id="stBookings">0</div><div class="stat-l">Total Bookings</div></div><div class="spark" id="sp1"></div></div>
+          <div class="stat"><span class="stat-ic c2">₹</span>
+            <div class="stat-body"><div class="stat-n" id="stRevenue">₹0</div><div class="stat-l">Total Revenue</div></div><div class="spark" id="sp2"></div></div>
+          <div class="stat"><span class="stat-ic c3"><svg class="ic" viewBox="0 0 24 24"><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z"/></svg></span>
+            <div class="stat-body"><div class="stat-n" id="stSeats">0</div><div class="stat-l">Seats Booked</div></div><div class="spark" id="sp3"></div></div>
+          <div class="stat"><span class="stat-ic c4"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+            <div class="stat-body"><div class="stat-n" id="stToday">0</div><div class="stat-l">Shows Booked Today</div></div><div class="spark" id="sp4"></div></div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="card-x">
+            <div class="card-head">
+              <h2><svg class="ic" viewBox="0 0 24 24" style="color:var(--violet-2)"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg> Bookings Overview</h2>
+              <div class="seg" id="rangeSeg">
+                <button class="active" data-range="7">7D</button><button data-range="30">30D</button><button data-range="90">3M</button><button data-range="365">1Y</button>
+              </div>
+            </div>
+            <div id="chartBox"></div>
+            <div class="chart-note">Bookings by show date, starting today</div>
+          </div>
+          <div class="card-x">
+            <div class="card-head"><h2><span class="star">★</span> Popular Movies</h2>
+              <a href="#" class="link-sm" onclick="showTab('movies');return false;">View All →</a></div>
+            <div id="popularBox" class="popular"></div>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="card-x">
+            <div class="card-head"><h2><span class="tix">🎟</span> Recent Bookings</h2>
+              <a href="#" class="link-sm" onclick="showTab('bookings');return false;">View All →</a></div>
+            <div class="table-responsive">
+              <table class="table table-sm align-middle">
+                <thead><tr><th>#</th><th>Movie</th><th>Showtime</th><th>Seats</th><th>Amount</th><th>Status</th></tr></thead>
+                <tbody id="recentRows"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="promo">
+            <div class="promo-text">
+              <h3>Book Your Favorite<br>Movie Today!</h3>
+              <p>Best Seats. Best Experience.</p>
+              <button class="btn btn-brass" onclick="showTab('book')">Book Now →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================== MOVIES ====================== -->
+      <section id="tab-movies" class="tab-pane-x d-none">
+        <div class="page-head"><h2>Now showing</h2><p>Pick a movie to start booking. Every ticket is ₹<span class="unit">250</span>.</p></div>
+        <div id="moviePage" class="poster-grid big"></div>
+      </section>
+
+      <!-- ====================== SHOWTIMES ====================== -->
+      <section id="tab-showtimes" class="tab-pane-x d-none">
+        <div class="page-head"><h2>Showtimes</h2><p>Four shows run every day in every theatre.</p></div>
+        <div id="showtimePage" class="showtime-grid"></div>
+      </section>
+
+      <!-- ====================== BOOK ====================== -->
+      <section id="tab-book" class="tab-pane-x d-none">
+        <div class="row g-4">
+          <div class="col-xl-8">
+
+            <div id="editBanner" class="alert alert-warning d-none d-flex justify-content-between align-items-center">
+              <span>Editing booking <strong id="editId"></strong>. Change anything and save.</span>
+              <button class="btn btn-sm btn-dark" onclick="cancelEdit()">Stop editing</button>
+            </div>
+
+            <div class="panel">
+              <h2>Where are you watching?</h2>
+              <div class="row g-3">
+                <div class="col-md-5">
+                  <label class="form-label" for="city">City in Karnataka</label>
+                  <select id="city" class="form-select"></select>
+                </div>
+                <div class="col-md-7">
+                  <label class="form-label" for="theatre">Theatre</label>
+                  <select id="theatre" class="form-select" disabled></select>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h2>What are you watching?</h2>
+              <div id="movieGrid" class="poster-grid"></div>
+            </div>
+
+            <div class="panel">
+              <h2>When?</h2>
+              <div class="row g-3 align-items-end">
+                <div class="col-md-4">
+                  <label class="form-label" for="showDate">Show date</label>
+                  <input type="date" id="showDate" class="form-control">
+                </div>
+                <div class="col-md-8">
+                  <label class="form-label d-block">Show time</label>
+                  <div id="showGrid" class="show-grid"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                <h2 class="mb-0">Pick your seats</h2>
+                <div class="legend">
+                  <span><i class="seat sample free"></i>Free</span>
+                  <span><i class="seat sample sel"></i>Yours</span>
+                  <span><i class="seat sample taken"></i>Taken</span>
+                </div>
+              </div>
+              <div class="screen-wrap"><div class="screen">SCREEN</div></div>
+              <div id="seatMap" class="seat-map"></div>
+            </div>
+          </div>
+
+          <div class="col-xl-4">
+            <aside class="ticket" id="ticket">
+              <div class="ticket-top">
+                <div class="t-label">Your ticket</div>
+                <div class="t-movie" id="sMovie">Pick a movie</div>
+                <dl class="t-rows">
+                  <div><dt>City</dt><dd id="sCity">–</dd></div>
+                  <div><dt>Theatre</dt><dd id="sTheatre">–</dd></div>
+                  <div><dt>Date</dt><dd id="sDate">–</dd></div>
+                  <div><dt>Show</dt><dd id="sShow">–</dd></div>
+                  <div><dt>Seats</dt><dd id="sSeats">–</dd></div>
+                </dl>
+              </div>
+              <div class="ticket-cut"></div>
+              <div class="ticket-bottom">
+                <div class="price-line"><span>₹<span id="sUnit" class="unit">250</span> × <span id="sCount">0</span> seats</span></div>
+                <div class="total">₹<span id="sTotal">0</span></div>
+                <label class="form-label mt-3" for="customerName">Name on the ticket</label>
+                <input id="customerName" class="form-control" maxlength="100" placeholder="e.g. Ananya Rao" autocomplete="off">
+                <div class="invalid-feedback" id="nameErr"></div>
+                <button id="confirmBtn" class="btn btn-brass w-100 mt-3" onclick="submitBooking()" disabled>Confirm booking</button>
+                <div class="fixed-note">The price is set by the theatre and cannot be changed.</div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================== BOOKINGS ====================== -->
+      <section id="tab-bookings" class="tab-pane-x d-none">
+        <div class="panel">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <h2 class="mb-0">All bookings</h2>
+            <button class="btn btn-outline-brass btn-sm" onclick="loadBookings()">Refresh</button>
+          </div>
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead><tr>
+                <th>ID</th><th>Customer</th><th>Movie</th><th>Theatre</th><th>Date</th><th>Show</th><th>Seats</th><th class="text-end">Amount</th><th></th>
+              </tr></thead>
+              <tbody id="bookingRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================== REPORTS ====================== -->
+      <section id="tab-reports" class="tab-pane-x d-none">
+        <div class="panel">
+          <h2>Find bookings</h2>
+          <div class="row g-3">
+            <div class="col-lg-4">
+              <label class="form-label" for="repDate">By show date</label>
+              <div class="input-group">
+                <input type="date" id="repDate" class="form-control">
+                <button class="btn btn-brass" onclick="runReport('date')">Search</button>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <label class="form-label" for="repMovie">By movie</label>
+              <div class="input-group">
+                <select id="repMovie" class="form-select"></select>
+                <button class="btn btn-brass" onclick="runReport('movie')">Search</button>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <label class="form-label" for="repCustomer">By customer name</label>
+              <div class="input-group">
+                <input id="repCustomer" class="form-control" placeholder="Customer name">
+                <button class="btn btn-brass" onclick="runReport('customer')">Search</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <h2 class="mb-0" id="repTitle">Results</h2>
+            <div class="report-stats" id="repStats"></div>
+          </div>
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead><tr>
+                <th>ID</th><th>Customer</th><th>Movie</th><th>Theatre</th><th>Date</th><th>Show</th><th>Seats</th><th class="text-end">Amount</th>
+              </tr></thead>
+              <tbody id="reportRows"><tr><td colspan="8" class="empty">Choose a date, movie or customer above.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Cancel confirmation -->
+<div class="modal fade" id="cancelModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content velvet">
+      <div class="modal-header border-0"><h5 class="modal-title">Cancel this booking?</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body" id="cancelText"></div>
+      <div class="modal-footer border-0">
+        <button class="btn btn-outline-brass" data-bs-dismiss="modal">Keep booking</button>
+        <button class="btn btn-danger" id="cancelConfirm">Cancel booking</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toasts"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
