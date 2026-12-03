@@ -1,15 +1,21 @@
-:root{
-  --bg:#0b0e20;
-  --side:#090b1a;
-  --panel:#141836;
-  --panel-2:#1a1f45;
-  --line:rgba(255,255,255,.08);
-  --violet:#6d4aff;
-  --violet-2:#8a6dff;
-  --text:#eef0ff;
-  --dim:#9aa0c8;
-  --taken:#2a2e57;
-  --side-w:215px;
+:root {
+  /* 60% - Cream and white */
+  --bg: #F8F5E9;
+  --panel: #FFFFFF;
+  --panel-2: #F1EEDF;
+
+  /* 30% - Navy blue */
+  --side: #F1EEDF;
+  --line: rgba(20, 43, 74, 0.15);
+  --text: #142B4A;
+  --dim: #65748A;
+
+  /* 10% - Lime yellow */
+  --violet: #D4E600;
+  --violet-2: #E5F45A;
+
+  --taken: #DCE1E8;
+  --side-w: 215px;
 }
 *{box-sizing:border-box}
 body{font-family:'Outfit',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;margin:0}
@@ -185,3 +191,141 @@ button.poster-card:hover,.poster-card.has-btn:hover{transform:translateY(-3px)}
   body.side-open.side-collapsed .sidebar{margin-left:0}
 }
 @media(max-width:575px){.stats{grid-template-columns:1fr}.banner{margin:0 .8rem}.main{padding:.8rem}.promo-text{width:100%;background:rgba(20,8,54,.6)}}
+/* ===== Light theme colour adjustments ===== */
+/* Light colour for left sidebar */
+.sidebar {
+    background: #F1EEDF;
+    border-right: 1px solid #DCE1E8;
+}
+
+.brand-name {
+    color: #142B4A;
+}
+
+.brand-tag {
+    color: #65748A;
+}
+
+.side-link {
+    color: #142B4A;
+}
+
+.side-link:hover {
+    background: #E5E8D5;
+    color: #142B4A;
+}
+
+.side-link.active {
+    background: #D4E600;
+    color: #142B4A;
+    box-shadow: none;
+}
+/* Welcome heading and subtitle */
+.banner h1 {
+    color: #142B4A;
+}
+
+.banner p {
+    color: #65748A;
+}
+.banner h1 {
+    color: #142B4A; /* Navy blue */
+}
+
+.banner p {
+    color: #65748A; /* Soft grey-blue */
+}
+.ticket {
+    background: #F8F5E9;
+    color: #142B4A;
+}
+
+.ticket p,
+.ticket span,
+.ticket label {
+    color: #65748A;
+}
+
+.ticket strong,
+.ticket b {
+    color: #142B4A;
+}
+/* Your Ticket Section */
+.ticket {
+    background: #F8F5E9;
+    color: #142B4A;
+    border: 1px solid #DCE1E8;
+}
+
+.ticket h2,
+.ticket h3,
+.ticket strong,
+.ticket b {
+    color: #142B4A;
+}
+
+.ticket p,
+.ticket span,
+.ticket label {
+    color: #65748A;
+}
+
+.ticket .total,
+.ticket .price {
+    color: #142B4A;
+}
+
+.ticket .ticket-top {
+    background: linear-gradient(160deg, #E5E8D5, #F8F5E9);
+}
+
+.ticket input {
+    background: #FFFFFF;
+    color: #142B4A;
+    border: 1px solid #DCE1E8;
+}
+
+.banner {
+    background: #F1EEDF;
+    color: #65748A;
+}
+
+.banner h1 {
+    color: #65748A;
+}
+
+.banner p {
+    color: #8994A3;
+}
+/* ===== Fixes for Visibility ===== */
+
+/* 1. Fix Seat Numbers (H4, H5 chips) */
+.seat-chip {
+    background: rgba(109, 74, 255, 0.12); /* Slightly lighter background */
+    color: #5a42d6; /* Darker purple text for high contrast */
+    font-weight: 500;
+}
+
+/* 2. Fix Edit & Refresh Buttons (Outline Buttons) */
+.btn-outline-brass {
+    border: 1px solid var(--text); /* Use the dark navy color for border */
+    color: var(--text); /* Use the dark navy color for text */
+    background: transparent;
+    transition: all 0.2s;
+}
+
+.btn-outline-brass:hover {
+    background: var(--violet); /* Lime green background on hover */
+    color: var(--text); /* Dark navy text on hover */
+    border-color: var(--violet);
+}
+
+/* Optional: Ensure the Cancel button looks good */
+.btn-outline-danger {
+    border: 1px solid #dc3545;
+    color: #dc3545;
+}
+.btn-outline-danger:hover {
+    background: #dc3545;
+    color: #fff;
+}
