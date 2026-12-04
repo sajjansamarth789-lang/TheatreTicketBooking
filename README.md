@@ -167,31 +167,24 @@ https://github.com/sajjansamarth789-lang/TheatreTicketBooking
 
 ## 9. Screenshots
 
-Add actual screenshots of your running application in the `screenshots/` folder in the project repository.
-
-### Dashboard
-
+### 1. Dashboard
 ![MovieHub Dashboard](screenshots/dashboard.png)
 
-### Movies
-
+### 2. Movies
 ![MovieHub Movies](screenshots/movies.png)
 
-### Showtimes
-
+### 3. Showtimes
 ![MovieHub Showtimes](screenshots/showtimes.png)
 
-### Seat Selection and Booking
-
+### 4. Seat Selection and Booking
 ![MovieHub Booking](screenshots/booking.png)
 
-### Booking Management
-
+### 5. Booking Management
 ![MovieHub Bookings](screenshots/bookings.png)
 
-### Reports
-
+### 6. Reports
 ![MovieHub Reports](screenshots/reports.png)
+
 
 ## 10. Project Resources
 
