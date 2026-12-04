@@ -165,25 +165,25 @@ https://github.com/sajjansamarth789-lang/TheatreTicketBooking
 
 **Deployment Platform:** Railway
 
-## 9. Screenshots
+ ## 9. Screenshots
 
 ### Dashboard
-![Dashboard](dashboard.png)
+![Dashboard](https://raw.githubusercontent.com/sajjansamarth789-lang/TheatreTicketBooking/master/dashboard.png)
 
 ### Movies
-![Movies](movies.png)
+![Movies](https://raw.githubusercontent.com/sajjansamarth789-lang/TheatreTicketBooking/master/movies.png)
 
 ### Showtimes
-![Showtimes](showtimes.png)
+![Showtimes](https://raw.githubusercontent.com/sajjansamarth789-lang/TheatreTicketBooking/master/showtimes.png)
 
-### Booking
-![Booking](booking.png)
+### Seat Selection and Booking
+![Booking](https://raw.githubusercontent.com/sajjansamarth789-lang/TheatreTicketBooking/master/booking.png)
 
-### Bookings
-![Bookings](bookings.png)
+### Booking Management
+![Bookings](https://raw.githubusercontent.com/sajjansamarth789-lang/TheatreTicketBooking/master/bookings.png)
 
 ### Reports
-![Reports](reports.png)
+![Reports](https://raw.githubusercontent.com/sajjansamarth789-lang/TheatreTicketBooking/master/reports.png)
 
 ## 10. Project Resources
 
