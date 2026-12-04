@@ -167,24 +167,23 @@ https://github.com/sajjansamarth789-lang/TheatreTicketBooking
 
 ## 9. Screenshots
 
-### 1. Dashboard
-![MovieHub Dashboard](screenshots/dashboard.png)
+### Dashboard
+![Dashboard](dashboard.png)
 
-### 2. Movies
-![MovieHub Movies](screenshots/movies.png)
+### Movies
+![Movies](movies.png)
 
-### 3. Showtimes
-![MovieHub Showtimes](screenshots/showtimes.png)
+### Showtimes
+![Showtimes](showtimes.png)
 
-### 4. Seat Selection and Booking
-![MovieHub Booking](screenshots/booking.png)
+### Booking
+![Booking](booking.png)
 
-### 5. Booking Management
-![MovieHub Bookings](screenshots/bookings.png)
+### Bookings
+![Bookings](bookings.png)
 
-### 6. Reports
-![MovieHub Reports](screenshots/reports.png)
-
+### Reports
+![Reports](reports.png)
 
 ## 10. Project Resources
 
