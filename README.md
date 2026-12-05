@@ -158,7 +158,7 @@ The `seatsBooked` and `totalAmount` values are calculated by the server.
 ## 8. Live Demo
 
 **Deployed Application:**  
-https://theatreticketbooking-production-e4d64859.up.railway.app/
+https://theatreticketbooking-production-c56a5c66.up.railway.app/
 
 **GitHub Repository:**  
 https://github.com/sajjansamarth789-lang/TheatreTicketBooking
