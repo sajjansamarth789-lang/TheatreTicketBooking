@@ -92,7 +92,9 @@ async function init() {
   $('city').addEventListener('change', onCity);
   $('theatre').addEventListener('change', e => { state.theatre = e.target.value; refresh(); });
   $('showDate').addEventListener('change', e => { state.date = e.target.value; refresh(); });
-  $('customerName').addEventListener('input', () => { validateName(); updateTicket(); });
+  $('customerName').addEventListener('input', () => {
+    event.target.value = event.target.value.replace(/\s/g, '');
+    validateName(); updateTicket(); });
 
   $('menuBtn').addEventListener('click', () => {
     document.body.classList.toggle(window.innerWidth < 992 ? 'side-open' : 'side-collapsed');
